@@ -1,6 +1,6 @@
 # 金融规则集 - 香港及海外券商
 # 同步自 https://github.com/koo17173/rule-set @ main
-#   BrokerHK / HK_Broker.conf / BrokerCN / BrokerHT / Stocks.list / StocksHK.list
+#   HK_Broker.conf / BrokerCN.list / BrokerHT.list / BrokerFT.list / BrokerLB.list / StocksHK.list
 # 统计：DOMAIN 23 / DOMAIN-SUFFIX 100 / DOMAIN-KEYWORD 8 / IP-CIDR 53
 
 rules:

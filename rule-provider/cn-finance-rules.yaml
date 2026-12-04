@@ -1,6 +1,6 @@
 # 金融规则集 - 中国内地券商
 # 同步自 https://github.com/koo17173/rule-set @ main
-#   BrokerHK / HK_Broker.conf / BrokerCN / BrokerHT / Stocks.list / StocksHK.list
+#   HK_Broker.conf / BrokerCN.list / BrokerHT.list / BrokerFT.list / BrokerLB.list / StocksHK.list
 # 统计：DOMAIN 3 / DOMAIN-SUFFIX 71 / DOMAIN-KEYWORD 0 / IP-CIDR 16
 
 rules:
@@ -42,15 +42,6 @@ rules:
   - DOMAIN-SUFFIX,hxkba.com
   - DOMAIN-SUFFIX,yongginbao.com.cn
   - DOMAIN-SUFFIX,ip-api.com
-  - DOMAIN-SUFFIX,zhangle.com
-  - DOMAIN-SUFFIX,htsc.com
-  - DOMAIN-SUFFIX,htsc.com.cn
-  - DOMAIN-SUFFIX,htzq.com.cn
-  - DOMAIN-SUFFIX,zhangleglobal.com
-  - DOMAIN-SUFFIX,ihtfin.com
-  - DOMAIN-SUFFIX,cmpassport.com
-  - DOMAIN-SUFFIX,finet.com.cn
-  - DOMAIN-SUFFIX,roadshowing.com
   - DOMAIN-SUFFIX,1234567.com.cn
   - DOMAIN-SUFFIX,95021.com
   - DOMAIN-SUFFIX,caifutong.com.cn
@@ -81,6 +72,15 @@ rules:
   - DOMAIN-SUFFIX,zhongcaisuo.cn
   - DOMAIN-SUFFIX,zhongcaisuo.com
   - DOMAIN-SUFFIX,zhongcaisuo.com.cn
+  - DOMAIN-SUFFIX,zhangle.com
+  - DOMAIN-SUFFIX,htsc.com
+  - DOMAIN-SUFFIX,htsc.com.cn
+  - DOMAIN-SUFFIX,htzq.com.cn
+  - DOMAIN-SUFFIX,zhangleglobal.com
+  - DOMAIN-SUFFIX,ihtfin.com
+  - DOMAIN-SUFFIX,cmpassport.com
+  - DOMAIN-SUFFIX,finet.com.cn
+  - DOMAIN-SUFFIX,roadshowing.com
 
   # ---- IP 段 ----
   - IP-CIDR,113.44.0.0/16,no-resolve
