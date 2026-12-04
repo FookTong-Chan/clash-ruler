@@ -34,6 +34,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: 配置 git 身份
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: 同步金融规则 → 归类拆分 → 重建 mrs → 本地提交
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -51,6 +56,13 @@ jobs:
 
       - name: 推送
         run: |
+          # 兜底：若某个同步脚本的 git commit 静默失败（如身份/钩子问题），
+          # 这里把工作区里遗漏的改动补提交，避免"绿灯但没推送"。
+          git add -A
+          if ! git diff --cached --quiet HEAD; then
+            echo "发现脚本遗漏提交的改动，补提交..."
+            git commit -m "sync: 兜底提交（脚本 commit 失败遗漏的规则更新）"
+          fi
           if git diff --quiet HEAD origin/main; then
             echo "上游无变化，无需推送。"
           else
