@@ -215,15 +215,24 @@ def main():
 
     print("\n检测到变化：")
     print(d)
-    subprocess.run(["git", "add", "-A"], cwd=REPO)
-    subprocess.run(
+    r = subprocess.run(["git", "add", "-A"], cwd=REPO, capture_output=True, text=True)
+    if r.returncode != 0:
+        print("\ngit add 失败，已中止：")
+        print((r.stderr or r.stdout or "")[:600])
+        return 1
+    r = subprocess.run(
         ["git", "commit", "-m",
          f"sync: 同步上游 {UPSTREAM}@{REF}（流媒体 + 游戏）\n\n"
          + "\n".join(
              f"{g}：" + " / ".join(f"{cn} {len(rs)}" for cn, rs, _ in m)
              for g, m in results.items())],
-        cwd=REPO,
+        cwd=REPO, capture_output=True, text=True,
     )
+    if r.returncode != 0:
+        print("\ngit commit 失败，已中止（改动保留在工作区，不推送）：")
+        print((r.stderr or r.stdout or "")[:600])
+        return 1
+    print((r.stdout or "").strip())
 
     if args.no_push:
         print("\n--no-push：已本地提交，未推送（由 CI 工作流负责推送）")
