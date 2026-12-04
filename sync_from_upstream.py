@@ -32,11 +32,11 @@ UPSTREAM = "koo17173/rule-set"
 REF = "main"
 
 SOURCES = [
-    "BrokerHK",
     "HK_Broker.conf",
-    "BrokerCN",
-    "BrokerHT",
-    "Stocks.list",
+    "BrokerCN.list",
+    "BrokerHT.list",
+    "BrokerFT.list",
+    "BrokerLB.list",
     "StocksHK.list",
 ]
 EXCLUDED = ["Others.list", "Talkatone&T-mobile.list", "UKMobile.list"]
